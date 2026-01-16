@@ -1,0 +1,34 @@
+# Core scientific computing
+numpy>=1.24.0
+numba>=0.57.0
+scipy>=1.10.0
+pandas>=2.0.0
+
+# Network analysis
+networkx>=3.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Web dashboard
+streamlit>=1.22.0
+
+# Machine Learning / RL
+torch>=2.0.0
+stable-baselines3>=2.0.0
+gymnasium>=0.29.0
+
+# Configuration
+pyyaml>=6.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Statistical analysis
+powerlaw>=1.5
+
+# Testing
+pytest>=7.3.0
+pytest-cov>=4.0.0

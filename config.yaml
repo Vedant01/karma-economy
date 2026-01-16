@@ -1,0 +1,151 @@
+# Karma Economy Configuration
+# All parameters for simulation, experiments, and analysis
+
+simulation:
+  seed: 42
+  default_timesteps: 10000
+  checkpoint_interval: 1000
+
+# Agent parameters
+agent:
+  initial_karma: 100.0
+  initial_reputation: 0.5
+  memory_length: 100
+  learning_rate: 0.1
+  
+  # Utility function weights
+  utility:
+    karma_weight: 1.0        # α
+    trust_weight: 0.5        # β
+    effort_cost: 0.8         # γ
+  
+  # Decision parameters
+  decision:
+    threshold: 0.3
+    noise: 0.1               # Exploration noise
+  
+  # Trust dynamics
+  trust:
+    decay: 0.9               # λ (memory decay)
+    initial: 0.5
+    min: 0.0
+    max: 1.0
+
+# Economy parameters
+economy:
+  transaction_cost: 0.05     # Cost per transaction
+  production_rate: 1.0       # Base production per timestep
+  market_clearing: "double_auction"
+  price_bounds:
+    min: 0.1
+    max: 100.0
+
+# Network parameters
+network:
+  type: "watts_strogatz"     # or "erdos_renyi", "barabasi_albert"
+  initial_density: 0.1
+  rewiring_probability: 0.1
+  edge_decay: 0.01           # Unused edges fade
+
+# Population composition (must sum to 1.0)
+population:
+  n_agents: 1000
+  strategy_mix:
+    rational: 0.3
+    reciprocal: 0.25
+    altruist: 0.1
+    exploiter: 0.1
+    learned: 0.15
+    human_like: 0.1
+
+# Experiment-specific overrides
+experiments:
+  genesis:
+    n_agents: 1000
+    timesteps: 10000
+    # All rational agents to test emergence
+    strategy_mix:
+      rational: 1.0
+      reciprocal: 0.0
+      altruist: 0.0
+      exploiter: 0.0
+      learned: 0.0
+      human_like: 0.0
+  
+  inequality:
+    n_agents: 500
+    timesteps: 5000
+    n_simulations: 100
+    parameter_sweep:
+      transaction_cost: [0.01, 0.05, 0.1, 0.15, 0.2, 0.25]
+      network_density: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3]
+  
+  crisis:
+    n_agents: 1000
+    timesteps: 10000
+    n_simulations: 10
+    shock_time: 5000
+    fraudster_fraction: 0.1
+  
+  evolution:
+    n_agents: 1000
+    timesteps: 50000
+    reproduction_interval: 100
+    mutation_rate: 0.01
+  
+  oracle:
+    n_agents: 500
+    timesteps: 10000
+    n_simulations: 50
+    prediction_horizon: 2000
+  
+  policy:
+    n_agents: 500
+    timesteps: 5000
+    interventions:
+      - name: "baseline"
+        params: {}
+      - name: "ubk"
+        params:
+          daily_karma: 10
+      - name: "progressive_tax"
+        params:
+          tax_rate: 0.01
+          threshold: 500
+      - name: "reputation_inheritance"
+        params:
+          inherit_fraction: 0.5
+      - name: "jubilee"
+        params:
+          reset_interval: 1000
+      - name: "ubk_plus_tax"
+        params:
+          daily_karma: 10
+          tax_rate: 0.01
+          threshold: 500
+
+# RL agent configuration
+rl:
+  algorithm: "PPO"
+  total_timesteps: 100000
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  device: "cuda"             # Use GPU
+
+# Compute settings
+compute:
+  n_workers: 8               # Parallel workers
+  use_numba: true
+  use_gpu: true
+  checkpoint_dir: "checkpoints"
+
+# Output settings
+output:
+  figures_dir: "output/figures"
+  animations_dir: "output/animations"
+  results_file: "output/results.json"
+  paper_dir: "paper"
+  dashboard_port: 8501
